@@ -1,7 +1,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: Vendidero Helper v1.0.3\n"
-"POT-Creation-Date: 2025-07-16 14:15+0200\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vendidero-helper\n"
+"POT-Creation-Date: 2026-11-18T11:37:00+00:00\n"
 "PO-Revision-Date: 2025-07-16 14:18+0200\n"
 "Last-Translator: Dennis Nissle <info@vendidero.de>\n"
 "Language-Team: \n"
@@ -15,14 +16,43 @@ msgstr ""
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: vendidero-helper.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
-"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-KeywordsList: "
+"__;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.min.js\n"
 "X-Poedit-SearchPathExcluded-1: vendor\n"
 "X-Poedit-SearchPathExcluded-2: node_modules\n"
 "X-Poedit-SearchPathExcluded-3: build\n"
+
+#. Plugin Name of the plugin
+#: vendidero-helper.php
+msgid "vendidero Helper"
+msgstr "vendidero Helper"
+
+#. Plugin URI of the plugin
+#: vendidero-helper.php
+msgid "https://github.com/vendidero/vendidero-helper"
+msgstr "https://github.com/vendidero/vendidero-helper"
+
+# @ vendidero-helper
+#. Description of the plugin
+#: vendidero-helper.php
+msgid "Manage your vendidero licenses and enjoy automatic updates."
+msgstr ""
+"Verwalte deine vendidero Lizenzen und profitiere von automatischen Updates & "
+"mehr."
+
+# @ vendidero-helper
+#. Author of the plugin
+#: vendidero-helper.php
+msgid "vendidero"
+msgstr "vendidero"
+
+# @ vendidero-helper
+#. Author URI of the plugin
+#: vendidero-helper.php
+msgid "https://vendidero.de"
+msgstr "https://vendidero.de"
 
 # @ vendidero-helper
 #: includes/screens/screen-api-unavailable.php:4
@@ -75,19 +105,19 @@ msgctxt "vd-helper"
 msgid "check"
 msgstr "prüfe"
 
-#: src/Admin.php:313
+#: src/Admin.php:325
 #, php-format
 msgctxt "vd-helper"
 msgid "Your %1$s license for %2$s doesn't seem to be registered. Please %3$s"
 msgstr ""
 "Deine %1$s Lizenz für %2$s scheint nicht registriert zu sein. Bitte %3$s"
 
-#: src/Admin.php:313
+#: src/Admin.php:325
 msgctxt "vd-helper"
 msgid "manage your licenses"
 msgstr "verwalte deine Lizenzen"
 
-#: src/Admin.php:321
+#: src/Admin.php:333
 #, php-format
 msgctxt "vd-helper"
 msgid "Your %1$s license for %2$s has expired on %3$s. %4$s"
@@ -95,12 +125,12 @@ msgstr ""
 "Deine Update- und Support Flat für %1$s ist am %2$s abgelaufen. %3$s %4$s"
 
 # @ vendidero-helper
-#: src/Admin.php:321 src/Admin.php:348 src/LicenseTable.php:99
+#: src/Admin.php:333 src/Admin.php:360 src/LicenseTable.php:99
 msgctxt "vd-helper"
 msgid "renew now"
 msgstr "jetzt verlängern"
 
-#: src/Admin.php:333 src/Admin.php:360
+#: src/Admin.php:345 src/Admin.php:372
 #, php-format
 msgctxt "vd-helper"
 msgid ""
@@ -109,37 +139,37 @@ msgstr ""
 "Wir haben ein Problem mit deiner %1$s <a href=\"%2$s\">Lizenz</a> erkannt: "
 "%3$s"
 
-#: src/Admin.php:340
+#: src/Admin.php:352
 #, php-format
 msgctxt "vd-helper"
 msgid "Your %1$s license doesn't seem to be registered. Please %2$s"
 msgstr "Deine %1$s Lizenz scheint nicht registriert zu sein. Bitte %2$s"
 
-#: src/Admin.php:340
+#: src/Admin.php:352
 msgctxt "vd-helper"
 msgid "manage your license"
 msgstr "verwalte deine Lizenz"
 
-#: src/Admin.php:348
+#: src/Admin.php:360
 #, php-format
 msgctxt "vd-helper"
 msgid "Your %1$s license has expired on %2$s. %3$s %4$s"
 msgstr ""
 "Deine Update- und Support Flat für %1$s ist am %2$s abgelaufen. %3$s %4$s"
 
-#: src/Admin.php:348
+#: src/Admin.php:360
 msgctxt "vd-helper"
 msgid "Already renewed?"
 msgstr "Schon verlängert?"
 
 # @ vendidero-helper
-#: src/Admin.php:414
+#: src/Admin.php:426
 msgctxt "vd-helper"
 msgid "Welcome to vendidero"
 msgstr "Willkommen bei vendidero"
 
 # @ vendidero-helper
-#: src/Admin.php:416
+#: src/Admin.php:428
 msgctxt "vd-helper"
 msgid ""
 "Easily manage your licenses for vendidero Products and enjoy automatic "
@@ -148,21 +178,16 @@ msgstr ""
 "Verwalte deine vendidero Lizenzen und profitiere von automatischen Updates & "
 "mehr."
 
-#: src/Admin.php:455
+#: src/Admin.php:467
 msgctxt "vd-helper"
 msgid "Please provide your license key."
 msgstr "Bitte gib deinen Lizenzschlüssel ein."
 
 # @ vendidero-helper
-#: src/Admin.php:487
+#: src/Admin.php:499
 msgctxt "vd-helper"
 msgid "There was an issue registering the license."
 msgstr "Bei der Registrierung der Lizenz gab es ein Problem."
-
-#: src/Api.php:186
-msgctxt "vd-helper"
-msgid "The plugin could not be downloaded."
-msgstr "Das Plugin konnte nicht gedownloadet werden."
 
 # @ vendidero-helper
 #: src/LicenseTable.php:37
@@ -269,30 +294,9 @@ msgstr ""
 "Deine Installation des vendidero helper Plugins ist unvollständig. Bitte "
 "führe %1$s innerhalb des %2$s Verzeichnisses aus."
 
-#. Plugin Name of the plugin/theme
-msgid "vendidero Helper"
-msgstr "vendidero Helper"
-
-#. Plugin URI of the plugin/theme
-msgid "https://github.com/vendidero/vendidero-helper"
-msgstr "https://github.com/vendidero/vendidero-helper"
-
-# @ vendidero-helper
-#. Description of the plugin/theme
-msgid "Manage your vendidero licenses and enjoy automatic updates."
-msgstr ""
-"Verwalte deine vendidero Lizenzen und profitiere von automatischen Updates & "
-"mehr."
-
-# @ vendidero-helper
-#. Author of the plugin/theme
-msgid "vendidero"
-msgstr "vendidero"
-
-# @ vendidero-helper
-#. Author URI of the plugin/theme
-msgid "https://vendidero.de"
-msgstr "https://vendidero.de"
+#~ msgctxt "vd-helper"
+#~ msgid "The plugin could not be downloaded."
+#~ msgstr "Das Plugin konnte nicht gedownloadet werden."
 
 # @ vendidero-helper
 #~ msgctxt "vd-helper"

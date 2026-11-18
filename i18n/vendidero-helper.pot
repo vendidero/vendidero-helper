@@ -1,0 +1,234 @@
+# Copyright (C) 2026 vendidero
+# This file is distributed under the same license as the vendidero Helper plugin.
+msgid ""
+msgstr ""
+"Project-Id-Version: vendidero Helper 2.3.3\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/vendidero-helper\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-11-18T11:37:00+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: vendidero-helper\n"
+
+#. Plugin Name of the plugin
+#: vendidero-helper.php
+msgid "vendidero Helper"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: vendidero-helper.php
+msgid "https://github.com/vendidero/vendidero-helper"
+msgstr ""
+
+#. Description of the plugin
+#: vendidero-helper.php
+msgid "Manage your vendidero licenses and enjoy automatic updates."
+msgstr ""
+
+#. Author of the plugin
+#: vendidero-helper.php
+msgid "vendidero"
+msgstr ""
+
+#. Author URI of the plugin
+#: vendidero-helper.php
+msgid "https://vendidero.de"
+msgstr ""
+
+#: includes/screens/screen-api-unavailable.php:4
+msgctxt "vd-helper"
+msgid "Oops, seems like the API needs a break"
+msgstr ""
+
+#: includes/screens/screen-api-unavailable.php:5
+msgctxt "vd-helper"
+msgid "Sorry but currently we are not able to establish a connection to vendidero - please be patient and try again in a few minutes."
+msgstr ""
+
+#: src/Admin.php:86
+#, php-format
+msgctxt "vd-helper"
+msgid "To ensure smooth updates you'll need to %1$sinstall the standalone vendidero helper plugin%2$s network-wide."
+msgstr ""
+
+#: src/Admin.php:91
+#, php-format
+msgctxt "vd-helper"
+msgid "The vendidero helper needs to be %1$sactivated network-wide%2$s to ensure smooth updates for your products."
+msgstr ""
+
+#: src/Admin.php:171
+#: src/Admin.php:184
+#, php-format
+msgctxt "vd-helper"
+msgid "Seems like your update- and support flat has expired. Please %s your license before updating."
+msgstr ""
+
+#: src/Admin.php:171
+#: src/Admin.php:184
+msgctxt "vd-helper"
+msgid "check"
+msgstr ""
+
+#: src/Admin.php:325
+#, php-format
+msgctxt "vd-helper"
+msgid "Your %1$s license for %2$s doesn't seem to be registered. Please %3$s"
+msgstr ""
+
+#: src/Admin.php:325
+msgctxt "vd-helper"
+msgid "manage your licenses"
+msgstr ""
+
+#: src/Admin.php:333
+#, php-format
+msgctxt "vd-helper"
+msgid "Your %1$s license for %2$s has expired on %3$s. %4$s"
+msgstr ""
+
+#: src/Admin.php:333
+#: src/Admin.php:360
+#: src/LicenseTable.php:99
+msgctxt "vd-helper"
+msgid "renew now"
+msgstr ""
+
+#: src/Admin.php:345
+#: src/Admin.php:372
+#, php-format
+msgctxt "vd-helper"
+msgid "We've detected an issue with your %1$s <a href=\"%2$s\">license</a>: %3$s"
+msgstr ""
+
+#: src/Admin.php:352
+#, php-format
+msgctxt "vd-helper"
+msgid "Your %1$s license doesn't seem to be registered. Please %2$s"
+msgstr ""
+
+#: src/Admin.php:352
+msgctxt "vd-helper"
+msgid "manage your license"
+msgstr ""
+
+#: src/Admin.php:360
+#, php-format
+msgctxt "vd-helper"
+msgid "Your %1$s license has expired on %2$s. %3$s %4$s"
+msgstr ""
+
+#: src/Admin.php:360
+msgctxt "vd-helper"
+msgid "Already renewed?"
+msgstr ""
+
+#: src/Admin.php:426
+msgctxt "vd-helper"
+msgid "Welcome to vendidero"
+msgstr ""
+
+#: src/Admin.php:428
+msgctxt "vd-helper"
+msgid "Easily manage your licenses for vendidero Products and enjoy automatic updates & more."
+msgstr ""
+
+#: src/Admin.php:467
+msgctxt "vd-helper"
+msgid "Please provide your license key."
+msgstr ""
+
+#: src/Admin.php:499
+msgctxt "vd-helper"
+msgid "There was an issue registering the license."
+msgstr ""
+
+#: src/LicenseTable.php:37
+msgctxt "vd-helper"
+msgid "No vendidero products found."
+msgstr ""
+
+#: src/LicenseTable.php:50
+msgctxt "vd-helper"
+msgid "Product"
+msgstr ""
+
+#: src/LicenseTable.php:51
+msgctxt "vd-helper"
+msgid "Current version"
+msgstr ""
+
+#: src/LicenseTable.php:52
+msgctxt "vd-helper"
+msgid "Updates & Support"
+msgstr ""
+
+#: src/LicenseTable.php:53
+msgctxt "vd-helper"
+msgid "License"
+msgstr ""
+
+#: src/LicenseTable.php:124
+msgctxt "vd-helper"
+msgid "vs."
+msgstr ""
+
+#: src/LicenseTable.php:127
+msgctxt "vd-helper"
+msgid "Check for updates"
+msgstr ""
+
+#: src/LicenseTable.php:139
+msgctxt "vd-helper"
+msgid "Unregister"
+msgstr ""
+
+#: src/LicenseTable.php:142
+msgctxt "vd-helper"
+msgid "Enter license key"
+msgstr ""
+
+#: src/LicenseTable.php:144
+msgctxt "vd-helper"
+msgid "Register"
+msgstr ""
+
+#: src/LicenseTable.php:147
+#, php-format
+msgctxt "vd-helper"
+msgid "https://vendidero.com/products/latest/%s"
+msgstr ""
+
+#: src/LicenseTable.php:147
+msgctxt "vd-helper"
+msgid "Find your license key"
+msgstr ""
+
+#. translators: %s: Renewal url.
+#: src/Package.php:173
+#, php-format
+msgctxt "vd-helper"
+msgid "Your update- and support-flat has expired. Please <a href=\"%s\" target=\"_blank\">renew</a> your license before updating."
+msgstr ""
+
+#: src/Package.php:180
+msgctxt "vd-helper"
+msgid "Your update- and support-flat has expired. Please renew your license before updating."
+msgstr ""
+
+#: src/Request.php:105
+msgctxt "vd-helper"
+msgid "Error while requesting vendidero helper data."
+msgstr ""
+
+#. translators: 1: composer command. 2: plugin directory
+#: vendidero-helper.php:42
+#: vendidero-helper.php:60
+#, php-format
+msgctxt "vd-helper"
+msgid "Your installation of the vendidero helper plugin is incomplete. Please run %1$s within the %2$s directory."
+msgstr ""
