@@ -473,7 +473,8 @@ class Admin {
 				if ( is_wp_error( $response ) ) {
 					wp_send_json(
 						array(
-							'message' => $response->get_error_message(),
+							// The message may stem from the remote API and is inserted as HTML via JS.
+							'message' => wp_kses_post( $response->get_error_message() ),
 						)
 					);
 				} else {
