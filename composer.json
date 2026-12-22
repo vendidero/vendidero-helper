@@ -13,8 +13,8 @@
         }
     ],
     "require": {
-        "composer/installers": "^1.9 || ^2.0",
-        "automattic/jetpack-autoloader": "2.11.18"
+        "composer/installers": "^2.4",
+        "automattic/jetpack-autoloader": "^2.11.18 || ^3.0 || ^4.0 || ^5.0 || ^6.0"
     },
     "require-dev": {
         "woocommerce/woocommerce-sniffs": "^1.0.0"
