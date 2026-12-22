@@ -1,73 +1,113 @@
 ---
 name: Release
+
+# Bumps the version (commits to the default branch), creates the build (vendor/) on a temporary release branch and a
+# GitHub release (tag v<version> pointing to the build commit). A version that has already been released is not
+# released again.
+
 on:
   workflow_dispatch:
     inputs:
       versionName:
-        description: 'Version (falls back to the next version available)'
+        description: 'Version (falls back to the current version in case it has not been released yet, otherwise to the next version available)'
         required: false
+        type: string
+
+run-name: Release ${{ inputs.versionName || 'next version' }}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+env:
+  # Never expand inputs directly within run scripts via ${{ }} - pass them as env vars instead.
+  VERSION_INPUT: ${{ inputs.versionName }}
+  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
 jobs:
   create_release:
     name: Create release
     runs-on: ubuntu-latest
     steps:
+      - name: Validate input
+        run: |
+          if [ -n "$VERSION_INPUT" ] && ! printf '%s' "$VERSION_INPUT" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$'; then
+            echo "::error::Invalid version \"$VERSION_INPUT\"."
+            exit 1
+          fi
+
       - name: Checkout
-        uses: actions/checkout@master
-      - name: "Get latest GitHub Release"
-        id: last_release
-        uses: InsonusK/get-latest-release@v1.0.1
-        with:
-          myToken: ${{ secrets.GITHUB_TOKEN }}
-          view_top: 1
+        uses: actions/checkout@v7
+
       - name: Initialize mandatory git config
         run: |
-          git config user.name "GitHub Actions"
-          git config user.email noreply@github.com
-      - name: Increase version
-        id: increase_version
-        run: |
-          CUR_V=${{ steps.last_release.outputs.tag_name }}
-          LAST_VERSION=$(sed 's/[^0-9.]//g' <<< "$CUR_V")
-          echo "Latest version -> $LAST_VERSION"
-          NEXT_VERSION=$(echo $LAST_VERSION | awk -F. -v OFS=. '{$NF += 1 ; print}')
-          echo ::set-output name=version::$NEXT_VERSION
-      - name: Next GitHub version
-        run: echo "Version increased -> ${{ steps.increase_version.outputs.version }}"
-      - name: Set version
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - name: Determine version
         id: set_version
         run: |
-          if [ "${{ github.event.inputs.versionName }}" == "" ]; then
-            echo ::set-output name=version::${{ steps.increase_version.outputs.version }}
+          # Latest published release (drafts excluded, pre-releases included)
+          LAST_TAG=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --limit 1 --json tagName --jq '.[0].tagName // ""')
+          LAST_VERSION=$(sed 's/[^0-9.]//g' <<< "$LAST_TAG")
+          CURRENT=$(perl -ne "print \$1 while /const\s+VERSION\s*=\s*'(\d+\.\d+\.\d+)/sg" src/Package.php)
+          echo "Latest release -> ${LAST_VERSION:-none}, current version -> $CURRENT"
+
+          if [ -n "$VERSION_INPUT" ]; then
+            VERSION="$VERSION_INPUT"
+          elif [ -n "$CURRENT" ] && ! { gh release view "v$CURRENT" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 || git ls-remote --exit-code --tags origin "refs/tags/v$CURRENT" > /dev/null 2>&1; }; then
+            # The current version has not been released yet.
+            VERSION="$CURRENT"
           else
-            echo ::set-output name=version::${{ github.event.inputs.versionName }}
+            LATEST=$(printf "%s\n%s" "$CURRENT" "$LAST_VERSION" | sort -V -r | head -1)
+            VERSION=$(echo "$LATEST" | awk -F. -v OFS=. '{$NF += 1 ; print}')
           fi
+
+          echo "Version -> $VERSION"
+          echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
+
       - name: Maybe bump version
-        id: "bump_version"
+        env:
+          REQUESTED_VERSION: ${{ steps.set_version.outputs.version }}
         run: |
-          # make file runnable, might not be necessary
-          chmod +x "bin/bump-version.sh"
-          echo "::set-output name=VERSION::$(bin/bump-version.sh -s -v ${{ steps.set_version.outputs.version }})"
-      - name: Validate version
-        run: echo "Next release version will be -> ${{ steps.bump_version.outputs.VERSION }}"
+          chmod +x bin/*.sh
+          VERSION=$(bin/bump-version.sh -s -v "$REQUESTED_VERSION")
+          echo "Next release version will be -> ${VERSION}"
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+
+      - name: Check whether the release already exists
+        run: |
+          if gh release view "v${VERSION}" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1 || git ls-remote --exit-code --tags origin "refs/tags/v${VERSION}" > /dev/null 2>&1; then
+            echo "::error::Release v${VERSION} already exists."
+            exit 1
+          fi
+
       - name: Commit version
-        id: commit_version
         run: |
           git add .
-          git diff-index --quiet HEAD || git commit -m 'Version bump' --no-verify && git push -f
+          # Only check staged changes - git diff-index HEAD would also report files touched by chmod (ctime) as changed.
+          if ! git diff --cached --quiet; then
+            git commit -m "Version bump to ${VERSION}" --no-verify
+            git push
+          fi
+
       - name: Create release branch
-        run: git checkout -b release/v${{ steps.bump_version.outputs.VERSION }}
-      - name: Bump composer.json version
-        id: "bump_composer_version"
-        run: |
-          echo "::set-output name=VERSION::$(bin/bump-version.sh -s -c -v ${{ steps.bump_version.outputs.VERSION }})"
+        run: git checkout -b "release/v${VERSION}"
+
+      # The composer.json version is set within the release only (the default branch keeps dev-main).
+      - name: Set the composer.json version
+        run: bin/bump-version.sh -s -c -v "$VERSION" > /dev/null
+
       - name: Setup PHP
         uses: shivammathur/setup-php@v2
         with:
           php-version: '7.4'
           tools: composer
-          extensions: dom, curl, libxml, mbstring, zip, pcntl, pdo, sqlite, pdo_sqlite, mysql, mysqli, pdo_mysql, bcmath, soap, intl, gd, exif, iconv, imagick
-          ini-values: post_max_size=256M, short_open_tag=On #optional, setup php.ini configuration
-          coverage: xdebug #optional, setup coverage driver
+          coverage: none
+
       - name: Composer install
         run: |
           # The jetpack autoloader version depends on the minimum PHP/WordPress versions (plugin headers or readme.txt), see
@@ -76,30 +116,28 @@ jobs:
           cp composer.json composer.lock "$RUNNER_TEMP/"
           php bin/jetpack-autoloader-constraint.php . --apply
           composer update automattic/jetpack-autoloader --no-interaction
-          composer install --no-dev && composer dump-autoload
+          composer install --no-dev --no-interaction && composer dump-autoload
           cp "$RUNNER_TEMP/composer.json" "$RUNNER_TEMP/composer.lock" .
+
       - name: Commit build
-        id: make-commit
         run: |
           git add vendor/. --force
           git add .
-          git commit -m "Adding /vendor directory to release" --no-verify
-      - name: Push new branch
-        run: git push origin release/v${{ steps.bump_version.outputs.VERSION }}
-      - name: Create Release
-        id: create_release
-        uses: actions/create-release@v1
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        with:
-          tag_name: v${{ steps.bump_version.outputs.VERSION }}
-          release_name: ${{ steps.bump_version.outputs.VERSION }}
-          body: "Release of version ${{ steps.bump_version.outputs.VERSION }}. See readme.txt for details."
-          draft: false
-          prerelease: false
-          commitish: release/v${{ steps.bump_version.outputs.VERSION }}
-      - name: Remove branch
-        run: git checkout master && git branch -D release/v${{ steps.bump_version.outputs.VERSION }} && git push origin --delete release/v${{ steps.bump_version.outputs.VERSION }}
-    env:
-      NODE_VERSION: "12.x"
-      APP_VERSION: "1.0.O"
+          git commit -m "Adding /vendor directory to release ${VERSION}" --no-verify
+          # A remote release branch with the same name can only be a leftover of a previously failed run, overwrite it.
+          git push --force origin "release/v${VERSION}"
+
+      - name: Create release
+        run: |
+          gh release create "v${VERSION}" \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "release/v${VERSION}" \
+            --title "${VERSION}" \
+            --notes "Release of version ${VERSION}. See readme.txt for details."
+
+      - name: Remove release branch
+        if: always()
+        run: |
+          if [ -n "$VERSION" ] && git ls-remote --exit-code --heads origin "release/v${VERSION}" > /dev/null 2>&1; then
+            git push origin --delete "release/v${VERSION}"
+          fi
